@@ -345,7 +345,7 @@ function Stepper({ steps, currentStep, onStepClick }) {
 // Landing page component
 function LandingPage({ onStart }) {
   return (
-    <div className="wizard-screen flex flex-col items-center justify-center h-full gap-8 p-8">
+    <div className="wizard-screen flex flex-col items-center [justify-content:safe_center] h-full gap-8 p-8">
       <img src={comma} alt="comma" width={80} height={80} />
       <div className="text-center">
         <h1 className="text-4xl font-bold mb-4">flash.comma.ai</h1>
@@ -369,7 +369,7 @@ const PRODUCT_ID = '9008'
 function WindowsZadig({ deviceType, onNext }) {
   const vendorId = deviceType === DeviceType.COMMA_4 ? '3801' : '05C6'
   return (
-    <div className="wizard-screen flex flex-col items-center justify-center h-full gap-6 p-8 overflow-y-auto">
+    <div className="wizard-screen flex flex-col items-center [justify-content:safe_center] h-full gap-6 px-8 py-20 overflow-y-auto">
       <div className="text-center">
         <h2 className="text-3xl font-bold mb-2">Install USB Driver</h2>
         <p className="text-xl text-gray-600">Windows requires a driver to communicate with your device</p>
@@ -426,7 +426,7 @@ function ConnectInstructions({ deviceType, onNext }) {
   const isCommaFour = deviceType === DeviceType.COMMA_4
 
   return (
-    <div className="wizard-screen flex flex-col items-center justify-center h-full gap-6 p-8">
+    <div className="wizard-screen flex flex-col items-center [justify-content:safe_center] h-full gap-6 px-8 py-20">
       <div className="text-center">
         <h2 className="text-3xl font-bold mb-2">Connect your device</h2>
         <p className="text-xl text-gray-600">Follow these steps to prepare your device for flashing</p>
@@ -488,7 +488,7 @@ function LinuxUnbind({ onNext }) {
   }
 
   return (
-    <div className="wizard-screen flex flex-col items-center justify-center h-full gap-6 p-8">
+    <div className="wizard-screen flex flex-col items-center [justify-content:safe_center] h-full gap-6 px-8 py-20">
       <div className="text-center">
         <h2 className="text-3xl font-bold mb-2">Unbind from qcserial</h2>
         <p className="text-xl text-gray-600 max-w-lg">
@@ -522,7 +522,7 @@ function LinuxUnbind({ onNext }) {
 // WebUSB connection screen - shows while waiting for user to select device
 function WebUSBConnect({ onConnect }) {
   return (
-    <div className="wizard-screen flex flex-col items-center justify-center h-full gap-6 p-8">
+    <div className="wizard-screen flex flex-col items-center [justify-content:safe_center] h-full gap-6 px-8 py-20">
       <div className="p-8 rounded-full bg-yellow-500">
         <img src={cable} alt="connect" width={128} height={128} className="invert" />
       </div>
@@ -547,7 +547,7 @@ function DevicePicker({ onSelect }) {
   const [selected, setSelected] = useState(null)
 
   return (
-    <div className="wizard-screen flex flex-col items-center justify-center h-full gap-8 p-8">
+    <div className="wizard-screen flex flex-col items-center [justify-content:safe_center] h-full gap-8 px-8 py-20">
       <div className="text-center">
         <h2 className="text-3xl font-bold mb-2">Which device are you flashing?</h2>
         <p className="text-xl text-gray-600">Select your comma device</p>
@@ -865,7 +865,7 @@ export default function Flash() {
   const canGoBack = step === StepCode.CONNECTING && !connected
 
   return (
-    <div id="flash" className="wizard-screen relative flex flex-col gap-8 justify-center items-center h-full pt-16 pb-12 overflow-y-auto overflow-x-hidden">
+    <div id="flash" className="wizard-screen relative flex flex-col gap-8 [justify-content:safe_center] items-center h-full pt-16 pb-12 overflow-y-auto overflow-x-hidden">
       {wizardStep >= 0 && (
         <Stepper
           steps={wizardSteps}
